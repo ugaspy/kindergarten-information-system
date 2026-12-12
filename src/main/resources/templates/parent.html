@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кабинет родителя</title><link rel="stylesheet" href="/css/app.css"></head>
+<body>
+<header><a href="/">Детский сад</a><nav><a href="/about">Об авторе</a>
+    <form th:action="@{/logout}" method="post"><button>Выйти</button></form></nav></header>
+<main>
+    <h1>Кабинет родителя</h1>
+    <p th:if="${#lists.isEmpty(children)}">Учётная запись пока не связана с воспитанником. Обратитесь к администратору детского сада.</p>
+    <section class="card" th:each="child : ${children}">
+        <h2 th:text="|${child.last_name} ${child.first_name}|"></h2>
+        <p th:text="|${'Группа: ' + (child.group_name ?: 'не назначена')}|"></p>
+        <h3>Последние отметки посещаемости</h3>
+        <p th:if="${#lists.isEmpty(marks)}">Отметок пока нет.</p>
+        <table th:unless="${#lists.isEmpty(marks)}">
+            <thead><tr><th>Дата</th><th>Статус</th></tr></thead>
+            <tbody><tr th:each="mark : ${marks}">
+                <td th:text="${mark.attendance_date}"></td>
+                <td th:switch="${mark.status}">
+                    <span th:case="'PRESENT'">Присутствовал</span>
+                    <span th:case="'ABSENT'">Отсутствовал</span>
+                    <span th:case="'SICK'">Болезнь</span>
+                    <span th:case="'VACATION'">Отпуск</span>
+                </td>
+            </tr></tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

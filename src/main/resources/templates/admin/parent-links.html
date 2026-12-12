@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Привязки родителей</title><link rel="stylesheet" href="/css/app.css"></head>
+<body>
+<header><a href="/">Детский сад</a><nav><a href="/admin/users">Пользователи</a></nav></header>
+<main>
+    <h1>Привязки родителей</h1>
+    <p th:if="${message}" th:text="${message}" role="status"></p>
+    <p th:if="${#lists.isEmpty(parents)}">Родительских учётных записей пока нет.</p>
+    <form class="card" th:each="parent : ${parents}" th:action="@{/admin/parent-links/{id}(id=${parent.id})}" method="post">
+        <label><span th:text="|${parent.full_name} (${parent.username})|"></span>
+            <select name="childId">
+                <option value="">Не привязан</option>
+                <option th:each="child : ${children}" th:value="${child.id}"
+                        th:selected="${child.id == parent.child_id}" th:text="|${child.lastName} ${child.firstName}|"></option>
+            </select>
+        </label>
+        <button>Сохранить</button>
+    </form>
+</main>
+</body>
+</html>
